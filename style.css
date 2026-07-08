@@ -74,7 +74,7 @@ body {
 }
 
 /* ============================================
-   কোড ভিউ মডাল
+   কোড ভিউ মডাল - আপডেটেড (ক্রস বাটন ফিক্স)
    ============================================ */
 .code-modal {
     display: none;
@@ -91,17 +91,6 @@ body {
     animation: modalFade 0.4s ease;
 }
 
-@keyframes modalFade {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
 .code-modal.active {
     display: flex;
 }
@@ -110,27 +99,30 @@ body {
     background: #14141e;
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 28px;
-    max-width: 700px;
-    width: 90%;
-    max-height: 80vh;
+    max-width: 720px;
+    width: 92%;
+    max-height: 85vh;
     overflow: hidden;
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+    position: relative;
 }
 
 .code-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 24px 30px;
+    padding: 22px 28px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
 }
 
 .code-modal-header h3 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
     display: flex;
     align-items: center;
     gap: 12px;
+    color: #e8e8f0;
 }
 
 .code-modal-header h3 i {
@@ -138,57 +130,118 @@ body {
 }
 
 .code-modal-close {
-    background: rgba(255, 255, 255, 0.04);
-    border: none;
-    color: #8f8faa;
-    font-size: 1.8rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #b0b0c0;
+    font-size: 1.2rem;
     cursor: pointer;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    transition: 0.3s;
+    transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .code-modal-close:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(231, 76, 60, 0.15);
+    border-color: #e74c3c;
     color: #ffffff;
     transform: rotate(90deg);
 }
 
+.code-modal-close i {
+    font-size: 1.3rem;
+}
+
 .code-modal-body {
-    padding: 30px;
+    padding: 28px 28px 32px;
     overflow-y: auto;
-    max-height: calc(80vh - 80px);
+    max-height: calc(85vh - 80px);
 }
 
-.code-preview-info {
-    background: rgba(184, 169, 201, 0.05);
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-bottom: 20px;
-    border-left: 3px solid #b8a9c9;
+/* ============================================
+   কার্সর - কন্টেন্টের ওপরে থাকলে
+   ============================================ */
+.cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #b8a9c9;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
+    mix-blend-mode: difference;
 }
 
-.code-preview-info p {
-    color: #b8b8cc;
-    font-size: 0.95rem;
+.cursor-ring {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(184, 169, 201, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+    transform: translate(-50%, -50%);
 }
 
-.code-preview-info p i {
-    color: #b8a9c9;
-    margin-right: 8px;
+/* কার্সর অ্যাক্টিভ (লিংক/বাটনে হোভার) */
+.cursor-dot.active {
+    transform: scale(2.5);
+    background: #6c63ff;
+    mix-blend-mode: normal;
 }
 
+.cursor-ring.active {
+    width: 70px;
+    height: 70px;
+    border-color: rgba(108, 99, 255, 0.5);
+    background: rgba(108, 99, 255, 0.05);
+    box-shadow: 0 0 40px rgba(108, 99, 255, 0.1);
+}
+
+/* কার্সর - টেক্সটের ওপরে (টেক্সট সিলেক্ট) */
+.cursor-dot.text-hover {
+    width: 2px;
+    height: 20px;
+    border-radius: 2px;
+    background: #b8a9c9;
+    mix-blend-mode: normal;
+}
+
+.cursor-ring.text-hover {
+    width: 30px;
+    height: 30px;
+    border-color: rgba(184, 169, 201, 0.1);
+    background: transparent;
+}
+
+/* কার্সর - ইমেজ/মিডিয়ার ওপরে */
+.cursor-dot.image-hover {
+    transform: scale(0);
+}
+
+.cursor-ring.image-hover {
+    width: 50px;
+    height: 50px;
+    border-color: rgba(184, 169, 201, 0.6);
+    background: rgba(184, 169, 201, 0.08);
+}
+
+/* ============================================
+   কোড স্নিপেট - আপডেটেড
+   ============================================ */
 .code-snippet {
     background: #0b0b12;
     border-radius: 16px;
-    padding: 24px;
+    padding: 28px 24px;
     font-family: 'Courier New', monospace;
     font-size: 0.85rem;
-    line-height: 1.8;
+    line-height: 2;
     color: #d4d4e0;
     overflow-x: auto;
     position: relative;
@@ -197,58 +250,57 @@ body {
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
+    tab-size: 2;
 }
 
 .code-snippet::before {
-    content: '⚡ কোড প্রিভিউ';
+    content: '⚡ CODE PREVIEW';
     position: absolute;
     top: 12px;
     right: 16px;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     color: #6f6f88;
     font-family: 'Inter', sans-serif;
-    font-weight: 400;
+    font-weight: 500;
     background: #0b0b12;
-    padding: 4px 12px;
+    padding: 4px 14px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.04);
+    letter-spacing: 1px;
 }
 
 .code-snippet .line-number {
     display: inline-block;
-    width: 30px;
+    width: 28px;
     color: #3f3f52;
     user-select: none;
     -webkit-user-select: none;
 }
 
-.code-snippet .keyword {
-    color: #c792ea;
+/* সিনট্যাক্স হাইলাইটিং */
+.code-snippet .keyword { color: #c792ea; font-weight: 600; }
+.code-snippet .string { color: #c3e88d; }
+.code-snippet .comment { color: #6f6f88; font-style: italic; }
+.code-snippet .function { color: #82aaff; }
+.code-snippet .tag { color: #f07178; }
+.code-snippet .attr { color: #f78c6c; }
+.code-snippet .value { color: #ffcb6b; }
+.code-snippet .number { color: #f78c6c; }
+.code-snippet .selector { color: #c792ea; }
+.code-snippet .operator { color: #89ddff; }
+
+/* স্ক্রলবার - মডালের ভিতরে */
+.code-modal-body::-webkit-scrollbar {
+    width: 4px;
 }
 
-.code-snippet .string {
-    color: #c3e88d;
+.code-modal-body::-webkit-scrollbar-track {
+    background: transparent;
 }
 
-.code-snippet .comment {
-    color: #6f6f88;
-    font-style: italic;
-}
-
-.code-snippet .function {
-    color: #82aaff;
-}
-
-.code-snippet .tag {
-    color: #f07178;
-}
-
-.code-snippet .attr {
-    color: #f78c6c;
-}
-
-.code-snippet .value {
-    color: #ffcb6b;
+.code-modal-body::-webkit-scrollbar-thumb {
+    background: #2a2a3a;
+    border-radius: 10px;
 }
 
 /* ============================================

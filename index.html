@@ -37,25 +37,30 @@
     <!-- ============================================
     কোড ভিউ মডাল (পপআপ)
     ============================================ -->
-    <div class="code-modal" id="codeModal">
-        <div class="code-modal-content">
-            <div class="code-modal-header">
-                <h3><i class="fas fa-code"></i> <span id="modalProjectName">Project Name</span></h3>
-                <button class="code-modal-close" id="modalClose">&times;</button>
+    <!-- ============================================
+কোড ভিউ মডাল (পপআপ) - আপডেটেড
+============================================ -->
+<div class="code-modal" id="codeModal">
+    <div class="code-modal-content">
+        <div class="code-modal-header">
+            <h3><i class="fas fa-code"></i> <span id="modalProjectName">Project Name</span></h3>
+            <button class="code-modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="code-modal-body">
+            <div class="code-preview-info">
+                <p><i class="fas fa-info-circle"></i> Showing key code snippets</p>
+                <p style="font-size: 0.85rem; color: #6f6f88; margin-top: 4px;">
+                    <i class="fas fa-lock"></i> Copy & Screenshot disabled
+                </p>
             </div>
-            <div class="code-modal-body">
-                <div class="code-preview-info">
-                    <p><i class="fas fa-info-circle"></i> কোডের গুরুত্বপূর্ণ অংশ দেখানো হচ্ছে</p>
-                    <p style="font-size: 0.85rem; color: #6f6f88; margin-top: 4px;">
-                        <i class="fas fa-lock"></i> কপি বা স্ক্রিনশট নেওয়া যাবে না
-                    </p>
-                </div>
-                <div class="code-snippet" id="codeSnippet">
-                    <!-- কোড এখানে ডায়নামিক দেখাবে -->
-                </div>
+            <div class="code-snippet" id="codeSnippet">
+                <!-- কোড এখানে ডায়নামিক দেখাবে -->
             </div>
         </div>
     </div>
+</div>
 
     <!-- ============================================
     MAIN CONTAINER
