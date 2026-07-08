@@ -1,40 +1,401 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
+    <!-- ============================================
+    META & TITLE
+    ============================================ -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>হোম - আমার পোর্টফোলিও</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <title>Md Labib Ferdous · Premium Portfolio</title>
+
+    <!-- ============================================
+    EXTERNAL RESOURCES
+    ============================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- ============================================
+    CSS FILE
+    ============================================ -->
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- ভাষা সিলেক্টর -->
-    <div class="language-bar">
-        <span>🌐 ভাষা নির্বাচন করুন:</span>
-        <button onclick="changeLanguage('en')" class="lang-btn">🇬🇧 English</button>
-        <button onclick="changeLanguage('bn')" class="lang-btn">🇧🇩 বাংলা</button>
-        <button onclick="changeLanguage('es')" class="lang-btn">🇪🇸 Español</button>
-        <button onclick="changeLanguage('ja')" class="lang-btn">🇯🇵 日本語</button>
+    <!-- ============================================
+    পার্টিকেল ক্যানভাস (ব্যাকগ্রাউন্ড)
+    ============================================ -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- ============================================
+    কাস্টম কার্সর
+    ============================================ -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- ============================================
+    কোড ভিউ মডাল (পপআপ)
+    ============================================ -->
+    <div class="code-modal" id="codeModal">
+        <div class="code-modal-content">
+            <div class="code-modal-header">
+                <h3><i class="fas fa-code"></i> <span id="modalProjectName">Project Name</span></h3>
+                <button class="code-modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="code-modal-body">
+                <div class="code-preview-info">
+                    <p><i class="fas fa-info-circle"></i> কোডের গুরুত্বপূর্ণ অংশ দেখানো হচ্ছে</p>
+                    <p style="font-size: 0.85rem; color: #6f6f88; margin-top: 4px;">
+                        <i class="fas fa-lock"></i> কপি বা স্ক্রিনশট নেওয়া যাবে না
+                    </p>
+                </div>
+                <div class="code-snippet" id="codeSnippet">
+                    <!-- কোড এখানে ডায়নামিক দেখাবে -->
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- নেভিগেশন -->
-    <nav>
-        <ul>
-            <li><a href="index.html" id="nav-home">হোম</a></li>
-            <li><a href="about.html" id="nav-about">আমার সম্পর্কে</a></li>
-            <li><a href="projects.html" id="nav-projects">প্রজেক্ট</a></li>
-            <li><a href="contact.html" id="nav-contact">যোগাযোগ</a></li>
-        </ul>
-    </nav>
+    <!-- ============================================
+    MAIN CONTAINER
+    ============================================ -->
+    <div class="container">
 
-    <!-- হোম কনটেন্ট -->
-    <section id="home">
-        <h1 id="home-title">হ্যালো, আমি [তোমার নাম]</h1>
-        <p id="home-desc">আমি একজন ওয়েব ডেভেলপার</p>
-        <p id="home-desc2" style="font-size:1rem; color:#777;">আমি সুন্দর ও দ্রুত ওয়েবসাইট বানাতে ভালোবাসি।</p>
-        <a href="projects.html" id="home-btn" class="btn">আমার কাজ দেখুন →</a>
-    </section>
+        <!-- ============================================
+        HEADER / NAVIGATION
+        ============================================ -->
+        <header class="navbar">
+            <div class="logo">
+                <i class="fas fa-code"></i> MLF
+            </div>
 
-    <script src="js/script.js"></script>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-cta">
+                <i class="fas fa-paper-plane"></i> Hire Me
+            </div>
+        </header>
+
+        <!-- ============================================
+        HERO SECTION
+        ============================================ -->
+        <section class="hero" id="home">
+            <div class="hero-badge">
+                <i class="fas fa-circle" style="color: #b8a9c9; font-size: 0.5rem; margin-right: 10px;"></i> 
+                Available for freelance
+            </div>
+
+            <h1>
+                Hi, I'm <span class="gradient-text">Md Labib Ferdous</span><br />
+                <span class="typing-wrapper">
+                    <span class="typing-text" id="typingText"></span>
+                </span>
+            </h1>
+
+            <p class="fade-in">
+                Crafting beautiful, user-centric digital experiences with a 
+                passion for clean design and thoughtful functionality.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#work" class="btn-primary pulse-btn">
+                    <i class="fas fa-arrow-down"></i> View My Work
+                </a>
+                <a href="#contact" class="btn-secondary">
+                    <i class="fas fa-comment"></i> Let's Connect
+                </a>
+            </div>
+        </section>
+
+        <!-- ============================================
+        MARQUEE / SKILLS TICKER
+        ============================================ -->
+        <div class="marquee-wrap">
+            <div class="marquee-track">
+                <span><i class="fas fa-star"></i>  UI/UX Design  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  Web Development  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  Frontend  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  Responsive Design  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  React  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  Tailwind CSS  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  UI/UX Design  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  Web Development  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  Frontend  <i class="fas fa-star"></i></span>
+                <span><i class="fas fa-star"></i>  Responsive Design  <i class="fas fa-star"></i></span>
+            </div>
+        </div>
+
+        <!-- ============================================
+        WORK / PROJECTS SECTION
+        ============================================ -->
+        <section id="work">
+            <div class="section-title">
+                <i class="fas fa-layer-group"></i> My Projects
+            </div>
+            <div class="section-sub">
+                Each project reflects my commitment to clean, functional design.
+            </div>
+
+            <div class="work-grid">
+                <!-- ==========================================
+                PROJECT 1: ZenCafe
+                ========================================== -->
+                <div class="work-card">
+                    <div class="work-icon"><i class="fas fa-mug-hot"></i></div>
+                    <h3>ZenCafe</h3>
+                    <p>Minimalist coffee shop website with a warm, inviting aesthetic and smooth user experience.</p>
+                    
+                    <div class="work-tags">
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> Frontend</span>
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> HTML/CSS</span>
+                    </div>
+
+                    <div class="work-actions">
+                        <a href="https://saaikot.github.io/ZenCafe/" target="_blank" class="btn-preview">
+                            <i class="fas fa-external-link-alt"></i> Live Preview
+                        </a>
+                        <button class="btn-code-view" onclick="openCodeModal('ZenCafe', 'HTML + CSS')">
+                            <i class="fas fa-code"></i> View Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                PROJECT 2: TECIDO
+                ========================================== -->
+                <div class="work-card">
+                    <div class="work-icon"><i class="fas fa-tshirt"></i></div>
+                    <h3>TECIDO</h3>
+                    <p>Modern clothing brand website featuring elegant typography and a sophisticated visual identity.</p>
+                    
+                    <div class="work-tags">
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> Frontend</span>
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> HTML/CSS</span>
+                    </div>
+
+                    <div class="work-actions">
+                        <a href="https://saaikot.github.io/tecido-website/" target="_blank" class="btn-preview">
+                            <i class="fas fa-external-link-alt"></i> Live Preview
+                        </a>
+                        <button class="btn-code-view" onclick="openCodeModal('TECIDO', 'HTML + CSS')">
+                            <i class="fas fa-code"></i> View Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                PROJECT 3: 3D Portfolio
+                ========================================== -->
+                <div class="work-card">
+                    <div class="work-icon"><i class="fas fa-cube"></i></div>
+                    <h3>3D Portfolio</h3>
+                    <p>Immersive 3D portfolio website with stunning visual effects and interactive elements.</p>
+                    
+                    <div class="work-tags">
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> 3D</span>
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> Interactive</span>
+                    </div>
+
+                    <div class="work-actions">
+                        <a href="https://saaikot.github.io/3D-Portfolio/" target="_blank" class="btn-preview">
+                            <i class="fas fa-external-link-alt"></i> Live Preview
+                        </a>
+                        <button class="btn-code-view" onclick="openCodeModal('3D Portfolio', 'Three.js + JavaScript')">
+                            <i class="fas fa-code"></i> View Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                PROJECT 4: Weather App (নতুন)
+                ========================================== -->
+                <div class="work-card">
+                    <div class="work-icon"><i class="fas fa-cloud-sun"></i></div>
+                    <h3>Weather App</h3>
+                    <p>Real-time weather application with dynamic backgrounds and 5-day forecast using API.</p>
+                    
+                    <div class="work-tags">
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> API</span>
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> JavaScript</span>
+                    </div>
+
+                    <div class="work-actions">
+                        <a href="#" target="_blank" class="btn-preview">
+                            <i class="fas fa-external-link-alt"></i> Live Preview
+                        </a>
+                        <button class="btn-code-view" onclick="openCodeModal('Weather App', 'JavaScript + API')">
+                            <i class="fas fa-code"></i> View Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                PROJECT 5: E-Commerce Dashboard (নতুন)
+                ========================================== -->
+                <div class="work-card">
+                    <div class="work-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3>E-Commerce Dashboard</h3>
+                    <p>Admin dashboard with real-time analytics, order tracking, and product management.</p>
+                    
+                    <div class="work-tags">
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> React</span>
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> Dashboard</span>
+                    </div>
+
+                    <div class="work-actions">
+                        <a href="#" target="_blank" class="btn-preview">
+                            <i class="fas fa-external-link-alt"></i> Live Preview
+                        </a>
+                        <button class="btn-code-view" onclick="openCodeModal('E-Commerce Dashboard', 'React + Tailwind')">
+                            <i class="fas fa-code"></i> View Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                PROJECT 6: Portfolio Builder (নতুন)
+                ========================================== -->
+                <div class="work-card">
+                    <div class="work-icon"><i class="fas fa-pencil-ruler"></i></div>
+                    <h3>Portfolio Builder</h3>
+                    <p>Drag-and-drop portfolio builder tool for creatives to showcase their work effortlessly.</p>
+                    
+                    <div class="work-tags">
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> Vue.js</span>
+                        <span class="work-tag"><i class="far fa-circle" style="margin-right: 6px;"></i> Builder</span>
+                    </div>
+
+                    <div class="work-actions">
+                        <a href="#" target="_blank" class="btn-preview">
+                            <i class="fas fa-external-link-alt"></i> Live Preview
+                        </a>
+                        <button class="btn-code-view" onclick="openCodeModal('Portfolio Builder', 'Vue.js + Drag-Drop')">
+                            <i class="fas fa-code"></i> View Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+            MORE PROJECTS COMING SOON
+            ========================================== -->
+            <div style="text-align: center; margin: 40px 0 60px; padding: 30px; background: rgba(255,255,255,0.02); border-radius: 20px; border: 1px dashed rgba(184,169,201,0.2);">
+                <i class="fas fa-plus-circle" style="font-size: 2rem; color: #b8a9c9; margin-bottom: 12px; display: block;"></i>
+                <p style="color: #9494aa; font-weight: 300; font-size: 1.1rem;">
+                    <span style="color: #b8a9c9; font-weight: 500;">More projects coming soon...</span>
+                </p>
+                <p style="color: #6f6f88; font-size: 0.9rem; margin-top: 6px;">
+                    I'm currently working on exciting new projects. Stay tuned!
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================
+        ABOUT SECTION
+        ============================================ -->
+        <section id="about">
+            <div class="about-wrap">
+                <div class="about-left">
+                    <h2><i class="fas fa-user-astronaut"></i> About Me</h2>
+                    <p>
+                        I'm Md Labib Ferdous, a passionate UI/UX Designer and Web Developer 
+                        who loves creating beautiful, functional digital experiences. 
+                        I believe in design that tells a story and code that brings it to life.
+                    </p>
+                    <div style="margin-top: 30px; display: flex; gap: 30px; flex-wrap: wrap;">
+                        <div class="stat-item"><span class="stat-number">6+</span> <span style="color:#8f8faa;">Projects</span></div>
+                        <div class="stat-item"><span class="stat-number">100%</span> <span style="color:#8f8faa;">Client Satisfaction</span></div>
+                    </div>
+                </div>
+                <div class="about-right">
+                    <i class="fas fa-quote-right"></i>
+                    <blockquote>
+                        “Design is not just what it looks like and feels like. 
+                        Design is how it works.”
+                    </blockquote>
+                    <figcaption>
+                        — Steve Jobs <span> / Apple</span>
+                    </figcaption>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+        CONTACT SECTION
+        ============================================ -->
+        <section id="contact">
+            <div class="section-title">
+                <i class="fas fa-envelope"></i> Let's Connect
+            </div>
+            <div class="section-sub">
+                Have a project in mind? Let's create something amazing together.
+            </div>
+
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:labibsaikot@gmail.com">labibsaikot@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook"></i>
+                        <a href="https://www.facebook.com/labiiiiiiib" target="_blank">Facebook</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <a href="https://www.instagram.com/saaikott/" target="_blank">Instagram</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/md-labib-ferdous-6047b3265/" target="_blank">LinkedIn</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <a href="https://github.com/saaikot" target="_blank">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send a Message</h3>
+                    <form>
+                        <input type="text" placeholder="Your Name" />
+                        <input type="email" placeholder="Your Email" />
+                        <textarea rows="4" placeholder="Tell me about your project..."></textarea>
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+        FOOTER
+        ============================================ -->
+        <footer class="footer">
+            <div class="footer-copy">
+                <i class="fas fa-code"></i> 2026 Md Labib Ferdous — crafted with <i class="fas fa-heart" style="color:#b8a9c9;"></i>
+            </div>
+            <div class="socials">
+                <a href="https://www.facebook.com/labiiiiiiib" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/saaikott/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/md-labib-ferdous-6047b3265/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/saaikot" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </footer>
+
+    </div>
+    <!-- END CONTAINER -->
+
+    <!-- ============================================
+    JAVASCRIPT FILE
+    ============================================ -->
+    <script src="script.js"></script>
 </body>
 </html>
