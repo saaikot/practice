@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আমার প্রজেক্ট</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ভাষা সিলেক্টর -->
+    <div class="language-bar">
+        <span>🌐 ভাষা নির্বাচন করুন:</span>
+        <button onclick="changeLanguage('en')" class="lang-btn">🇬🇧 English</button>
+        <button onclick="changeLanguage('bn')" class="lang-btn">🇧🇩 বাংলা</button>
+        <button onclick="changeLanguage('es')" class="lang-btn">🇪🇸 Español</button>
+        <button onclick="changeLanguage('ja')" class="lang-btn">🇯🇵 日本語</button>
+    </div>
+
+    <!-- নেভিগেশন -->
+    <nav>
+        <ul>
+            <li><a href="index.html" id="nav-home">হোম</a></li>
+            <li><a href="about.html" id="nav-about">আমার সম্পর্কে</a></li>
+            <li><a href="projects.html" id="nav-projects">প্রজেক্ট</a></li>
+            <li><a href="contact.html" id="nav-contact">যোগাযোগ</a></li>
+        </ul>
+    </nav>
+
+    <!-- প্রজেক্ট কনটেন্ট -->
+    <section>
+        <h1 id="projects-title">🚀 আমার প্রজেক্টসমূহ</h1>
+        
+        <div class="project-grid">
+            <div class="project-card" style="background: #f0f8ff;">
+                <h3 id="project1-title">📌 পোর্টফোলিও সাইট</h3>
+                <p id="project1-desc">এই সাইটটিই আমার প্রথম প্রজেক্ট। HTML, CSS, JS ব্যবহার করে বানানো।</p>
+            </div>
+            
+            <div class="project-card" style="background: #f0fff0;">
+                <h3 id="project2-title">📌 টু-ডু লিস্ট</h3>
+                <p id="project2-desc">জাভাস্ক্রিপ্ট দিয়ে বানানো একটি টাস্ক ম্যানেজমেন্ট অ্যাপ।</p>
+            </div>
+            
+            <div class="project-card" style="background: #fff0f0;">
+                <h3 id="project3-title">📌 ক্যালকুলেটর</h3>
+                <p id="project3-desc">বেসিক HTML, CSS, JS ক্যালকুলেটর।</p>
+            </div>
+        </div>
+        
+        <a href="contact.html" id="projects-btn" class="btn">যোগাযোগ করুন</a>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

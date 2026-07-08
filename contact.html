@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>যোগাযোগ</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ভাষা সিলেক্টর -->
+    <div class="language-bar">
+        <span>🌐 ভাষা নির্বাচন করুন:</span>
+        <button onclick="changeLanguage('en')" class="lang-btn">🇬🇧 English</button>
+        <button onclick="changeLanguage('bn')" class="lang-btn">🇧🇩 বাংলা</button>
+        <button onclick="changeLanguage('es')" class="lang-btn">🇪🇸 Español</button>
+        <button onclick="changeLanguage('ja')" class="lang-btn">🇯🇵 日本語</button>
+    </div>
+
+    <!-- নেভিগেশন -->
+    <nav>
+        <ul>
+            <li><a href="index.html" id="nav-home">হোম</a></li>
+            <li><a href="about.html" id="nav-about">আমার সম্পর্কে</a></li>
+            <li><a href="projects.html" id="nav-projects">প্রজেক্ট</a></li>
+            <li><a href="contact.html" id="nav-contact">যোগাযোগ</a></li>
+        </ul>
+    </nav>
+
+    <!-- যোগাযোগ কনটেন্ট -->
+    <section>
+        <h1 id="contact-title">📬 যোগাযোগ করুন</h1>
+        <p id="contact-desc">আমার সাথে যোগাযোগ করতে নিচের মাধ্যমগুলো ব্যবহার করো:</p>
+        
+        <div class="contact-info">
+            <p>📧 <span id="contact-email">tomar@email.com</span></p>
+            <p>📱 <span id="contact-phone">+৮৮০ ১২৩৪ ৫৬৭৮৯০</span></p>
+            <p>🐦 <span id="contact-twitter">@tomar_handle</span></p>
+        </div>
+        
+        <p id="contact-form-title" style="margin-top:30px;">অথবা নিচের ফর্মটি পূরণ করো:</p>
+        
+        <form>
+            <input type="text" id="form-name" placeholder="তোমার নাম" />
+            <input type="email" id="form-email" placeholder="তোমার ইমেইল" />
+            <textarea rows="4" id="form-message" placeholder="মেসেজ লিখো..."></textarea>
+            <button type="submit" id="form-btn" class="btn">পাঠান</button>
+        </form>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

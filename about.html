@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আমার সম্পর্কে</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ভাষা সিলেক্টর -->
+    <div class="language-bar">
+        <span>🌐 ভাষা নির্বাচন করুন:</span>
+        <button onclick="changeLanguage('en')" class="lang-btn">🇬🇧 English</button>
+        <button onclick="changeLanguage('bn')" class="lang-btn">🇧🇩 বাংলা</button>
+        <button onclick="changeLanguage('es')" class="lang-btn">🇪🇸 Español</button>
+        <button onclick="changeLanguage('ja')" class="lang-btn">🇯🇵 日本語</button>
+    </div>
+
+    <!-- নেভিগেশন -->
+    <nav>
+        <ul>
+            <li><a href="index.html" id="nav-home">হোম</a></li>
+            <li><a href="about.html" id="nav-about">আমার সম্পর্কে</a></li>
+            <li><a href="projects.html" id="nav-projects">প্রজেক্ট</a></li>
+            <li><a href="contact.html" id="nav-contact">যোগাযোগ</a></li>
+        </ul>
+    </nav>
+
+    <!-- সম্পর্কে কনটেন্ট -->
+    <section>
+        <h1 id="about-title">🙋‍♂️ আমি কে?</h1>
+        <p id="about-desc">আমি [তোমার নাম], একজন ওয়েব ডেভেলপার।</p>
+        <p id="about-desc2">আমি HTML, CSS, JavaScript শিখছি এবং সুন্দর ওয়েবসাইট বানাতে ভালোবাসি।</p>
+        <p id="about-desc3">আমার লক্ষ্য হলো এমন ওয়েবসাইট বানানো যা ব্যবহারকারীদের জন্য সহজ ও দ্রুত।</p>
+        <a href="projects.html" id="about-btn" class="btn">আমার প্রজেক্ট দেখুন</a>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
