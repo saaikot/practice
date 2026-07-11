@@ -411,5 +411,5 @@ revealElements.forEach((el, index) => {
     revealObserver.observe(el);
 });
 
-console.log('🚀 Portfolio loaded successfully!');
-console.log('👨‍💻 Built with ❤️ by Md Labib Ferdous');
+console.log(' Portfolio loaded successfully!');
+console.log(' Built by Md Labib Ferdous');
